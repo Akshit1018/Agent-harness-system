@@ -1,0 +1,83 @@
+{
+  "_readme": "WovLab Harness v3 — MCP Server Configurations",
+  "_instructions": "Copy desired servers into your ~/.claude.json mcpServers section. Replace YOUR_*_HERE with actual values.",
+  
+  "mcpServers": {
+    "filesystem": {
+      "_description": "File system access — read/write local files",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/home", "/tmp"],
+      "_setup": "No API key needed. Change paths as needed."
+    },
+
+    "github": {
+      "_description": "GitHub — repos, issues, PRs, code search",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_GITHUB_TOKEN_HERE" },
+      "_setup": "Get token: github.com/settings/tokens → New token → repo + issues scopes"
+    },
+
+    "postgres": {
+      "_description": "PostgreSQL — query your database directly",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://YOUR_DB_URL_HERE"],
+      "_setup": "Format: postgresql://user:password@host:5432/dbname"
+    },
+
+    "brave-search": {
+      "_description": "Brave Search — web search from Claude Code",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-brave-search"],
+      "env": { "BRAVE_API_KEY": "YOUR_BRAVE_API_KEY_HERE" },
+      "_setup": "Get key: brave.com/search/api (free tier: 2000 queries/month)"
+    },
+
+    "sqlite": {
+      "_description": "SQLite — local database access",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sqlite", "--db-path", "./database.sqlite"],
+      "_setup": "Change db-path to your SQLite file location"
+    },
+
+    "slack": {
+      "_description": "Slack — read channels, send messages, search",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-slack"],
+      "env": {
+        "SLACK_BOT_TOKEN": "YOUR_SLACK_BOT_TOKEN_HERE",
+        "SLACK_TEAM_ID": "YOUR_TEAM_ID_HERE"
+      },
+      "_setup": "Create Slack app: api.slack.com/apps → Bot Token Scopes: channels:read, chat:write, search:read"
+    },
+
+    "google-maps": {
+      "_description": "Google Maps — geocoding, places, directions",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-google-maps"],
+      "env": { "GOOGLE_MAPS_API_KEY": "YOUR_GOOGLE_MAPS_KEY_HERE" },
+      "_setup": "Get key: console.cloud.google.com → Maps JavaScript API"
+    },
+
+    "puppeteer": {
+      "_description": "Browser automation — scraping, screenshots, testing",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-puppeteer"],
+      "_setup": "No API key. Installs Chromium automatically."
+    },
+
+    "memory": {
+      "_description": "Persistent memory — Claude remembers across sessions",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
+      "_setup": "No API key. Stores in ~/.claude/mcp-memory/"
+    },
+
+    "context7": {
+      "_description": "Context7 — up-to-date library docs (React, Next.js, etc.)",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"],
+      "_setup": "No API key. Auto-fetches latest library documentation."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "wovlab-harness-hooks",
+  "version": "3.0.0",
+  "description": "WovLab Harness v3 - Node.js hooks (cross-platform)",
+  "type": "commonjs"
+}

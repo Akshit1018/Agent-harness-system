@@ -1,0 +1,94 @@
+{
+  "model": "sonnet",
+  "env": {
+    "MAX_THINKING_TOKENS": "10000",
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50",
+    "HARNESS_HOOK_PROFILE": "standard"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [{ "type": "command", "command": "node \"${PWD}/scripts/hooks/session-start.js\"" }]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [{ "type": "command", "command": "node \"${PWD}/scripts/hooks/stop.js\"" }]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Bash",
+        "hooks": [{ "type": "command", "command": "node \"${PWD}/scripts/hooks/pre-tool-use.js\"" }]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "command": "node \"${PWD}/scripts/hooks/pre-commit-secrets.js\"" }]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "command": "node \"${PWD}/scripts/hooks/governance-capture.js\"" }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [{ "type": "command", "command": "node \"${PWD}/scripts/hooks/governance-capture.js\"" }]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "",
+        "hooks": [{ "type": "command", "command": "node \"${PWD}/scripts/hooks/pre-compact.js\"" }]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git *)",
+      "Bash(bash scripts/*)",
+      "Bash(node scripts/*)",
+      "Bash(node scripts/hooks/*)",
+      "Bash(mkdir *)", "Bash(mv *)", "Bash(cp *)",
+      "Bash(rm .scout/*)",
+      "Bash(ls *)", "Bash(cat *)", "Bash(echo *)",
+      "Bash(wc *)", "Bash(grep *)", "Bash(awk *)",
+      "Bash(sed *)", "Bash(find *)", "Bash(chmod +x *)",
+      "Bash(date *)", "Bash(basename *)", "Bash(pwd)",
+      "Bash(head *)", "Bash(tail *)", "Bash(sort *)",
+      "Bash(unzip *)", "Bash(zip *)",
+      "Bash(npm *)", "Bash(npx *)", "Bash(node *)",
+      "Bash(python *)", "Bash(python3 *)", "Bash(pip *)",
+      "Bash(pytest *)", "Bash(ruff *)", "Bash(prettier *)",
+      "Bash(php *)", "Bash(composer *)", "Bash(mysql *)",
+      "Bash(go *)", "Bash(cargo *)", "Bash(ruby *)",
+      "Bash(yarn *)", "Bash(pnpm *)", "Bash(bun *)",
+      "Bash(artisan *)", "Bash(phpunit *)"
+    ],
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(rm -rf ~)",
+      "Bash(rm -rf ~/)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf .)",
+      "Bash(rm -rf .git)",
+      "Bash(rm -rf .claude)",
+      "Bash(rm -rf .env)",
+      "Bash(sudo rm *)",
+      "Bash(curl * | bash)",
+      "Bash(curl * | sh)",
+      "Bash(wget * | bash)",
+      "Bash(wget * | sh)",
+      "Bash(curl -d @* http*)",
+      "Bash(curl -d @* https*)",
+      "Bash(chmod 777 *)",
+      "Bash(python -c *os.system*)",
+      "Bash(python3 -c *os.system*)",
+      "Bash(dd if=/dev/zero*)",
+      "Bash(dd if=/dev/random*)",
+      "Bash(mkfs*)"
+    ]
+  }
+}
